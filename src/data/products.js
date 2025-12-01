@@ -1,4 +1,6 @@
-const products = [
+// src/data/products.js
+
+let products = [
   {
     id: 'p1',
     title: 'Manta Otomí bordada',
@@ -9,7 +11,11 @@ const products = [
       'https://picsum.photos/id/1011/800/600',
       'https://picsum.photos/id/1012/800/600'
     ],
-    origin: 'Estado de Hidalgo'
+    origin: 'Estado de Hidalgo',
+    artisan: {
+      id: 'a1',
+      name: 'Artesana María López'
+    }
   },
   {
     id: 'p2',
@@ -21,7 +27,11 @@ const products = [
       'https://picsum.photos/id/1025/800/600',
       'https://picsum.photos/id/1026/800/600'
     ],
-    origin: 'Michoacán'
+    origin: 'Michoacán',
+    artisan: {
+      id: 'a2',
+      name: 'Artesano Juan Morales'
+    }
   },
   {
     id: 'p3',
@@ -33,7 +43,11 @@ const products = [
       'https://picsum.photos/id/1005/800/600',
       'https://picsum.photos/id/1006/800/600'
     ],
-    origin: 'Oaxaca'
+    origin: 'Oaxaca',
+    artisan: {
+      id: 'a3',
+      name: 'Artesano Pedro Hernández'
+    }
   },
   {
     id: 'p4',
@@ -45,8 +59,26 @@ const products = [
       'https://picsum.photos/id/1019/800/600',
       'https://picsum.photos/id/1020/800/600'
     ],
-    origin: 'Chiapas'
+    origin: 'Chiapas',
+    artisan: {
+      id: 'a4',
+      name: 'Artesana Juana García'
+    }
   }
 ];
+
+export const getProducts = () => products;
+
+export const addProduct = (newProduct) => {
+  products.push({
+    ...newProduct,
+    id: 'p' + (products.length + 1),
+    images: ["https://picsum.photos/800/600"], 
+    artisan: {
+      id: 'a-temp',
+      name: newProduct.artisan || "Artesano Anónimo"
+    }
+  });
+};
 
 export default products;
