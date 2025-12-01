@@ -1,8 +1,12 @@
 import React from 'react';
 import { Navbar, Container, Nav } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
+import { useCart } from '../context/CartContext';
 
 export default function NavbarMR() {
+  const { cart } = useCart();
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+
   return (
     <Navbar bg="light" expand="lg" className="shadow-sm rounded mb-3">
       <Container>
@@ -19,19 +23,16 @@ export default function NavbarMR() {
         <Navbar.Collapse id="basic-navbar-nav">
           <Nav className="ms-auto">
 
-            {/* --- ENLACES ORIGINALES --- */}
             <Nav.Link as={Link} to="/">Inicio</Nav.Link>
             <Nav.Link as={Link} to="/#categories">Categorías</Nav.Link>
             <Nav.Link as={Link} to="/#about">La Misión</Nav.Link>
 
-            {/* --- NUEVAS FUNCIONALIDADES --- */}
             <Nav.Link as={Link} to="/search">Buscar</Nav.Link>
-            <Nav.Link
-              as={Link}
-              to="/artesano/subir"
-              style={{ fontWeight: 600, color: '#2b6e4a' }}
-            >
-              Subir artesanía
+            <Nav.Link as={Link} to="/artesano/subir">Subir artesanía</Nav.Link>
+
+            {/* CARRITO */}
+            <Nav.Link as={Link} to="/carrito" style={{ fontWeight: 600 }}>
+              🛒 Carrito ({count})
             </Nav.Link>
 
           </Nav>

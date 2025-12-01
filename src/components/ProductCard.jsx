@@ -1,21 +1,35 @@
-import React from 'react';
-import { Card, Button } from 'react-bootstrap';
+// src/components/ProductCard.jsx
+import React from "react";
+import { Card, Button } from "react-bootstrap";
+import { useCart } from "../context/CartContext";
 
-export default function ProductCard({ product, onView }){
+export default function ProductCard({ product, onView }) {
+  const { addToCart } = useCart();
+
   return (
-    <Card className="card-custom">
-      <img src={product.images[0]} className="card-img-top" alt={product.title} />
+    <Card className="shadow-sm">
+      <Card.Img
+        variant="top"
+        src={product.images[0]}
+        style={{ height: 180, objectFit: "cover" }}
+      />
+
       <Card.Body>
-        <div className="d-flex justify-content-between align-items-start mb-1">
-          <Card.Title style={{fontSize:'1rem', margin:0}}>{product.title}</Card.Title>
-          <span className="small-muted">${product.price.toFixed(2)}</span>
-        </div>
-        <p className="small-muted mb-2" style={{fontSize:'.85rem'}}>{product.origin}</p>
-        <div className="d-flex justify-content-between align-items-center">
-          <Button variant="outline-success" size="sm" onClick={() => onView(product)}>Ver</Button>
-          <span className="badge-cat small p-2">{product.category}</span>
+        <Card.Title>{product.title}</Card.Title>
+        <Card.Text>
+          <strong>${product.price.toFixed(2)}</strong>
+        </Card.Text>
+
+        <div className="d-flex gap-2">
+          <Button variant="outline-success" onClick={() => onView(product)}>
+            Ver más
+          </Button>
+
+          <Button variant="success" onClick={() => addToCart(product)}>
+            + Carrito
+          </Button>
         </div>
       </Card.Body>
     </Card>
-  )
+  );
 }
